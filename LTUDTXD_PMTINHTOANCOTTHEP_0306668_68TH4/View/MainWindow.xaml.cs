@@ -24,5 +24,9 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4
         {
             InitializeComponent();
         }
+        private async void btnRun_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

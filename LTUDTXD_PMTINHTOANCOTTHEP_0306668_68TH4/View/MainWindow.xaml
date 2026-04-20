@@ -6,7 +6,91 @@
         xmlns:local="clr-namespace:LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*" />
+            <ColumnDefinition Width="1.5*" />
+            <ColumnDefinition Width="1.2*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" Margin="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <GroupBox Header="ETABS Connection" Height="80">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0">
+                    <Ellipse x:Name="StatusCircle" Width="15" Height="15" Fill="Red" Margin="0,0,10,0"/>
+
+                    <TextBlock x:Name="StatusText" Text="Disconnected" VerticalAlignment="Center" FontWeight="Bold"/>
+                </StackPanel>
+            </GroupBox>
+
+
+        </Grid>
+
+        <Grid Grid.Column="1" Margin="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <GroupBox Header="Column Selection" Grid.Row="0" Margin="0,10,0,0">
+                <ListBox x:Name="lstColumns" ItemsSource="{Binding DanhSachCot}" DisplayMemberPath="MemberID" Margin="5" BorderThickness="0">
+                </ListBox>
+            </GroupBox>
+
+            <GroupBox Header="Thông số chi tiết" Grid.Row="1" Margin="0,5,0,0">
+                <Grid DataContext="{Binding SelectedItem, ElementName=lstColumns}" Margin="5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Tên cột:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                    <TextBox Text="{Binding MemberID, Mode=OneWay}" Grid.Row="0" Grid.Column="1" Margin="5" IsReadOnly="True" Background="#F0F0F0"/>
+
+                    <TextBlock Text="Tiết diện:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                    <TextBox Text="{Binding Section, Mode=OneWay}" Grid.Row="1" Grid.Column="1" Margin="5" IsReadOnly="True" Background="#F0F0F0"/>
+                    <TextBlock Text="Vật liệu:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                    <TextBox Text="{Binding Material, Mode=OneWay}" Grid.Row="2" Grid.Column="1" Margin="5" IsReadOnly="True" Background="#F0F0F0"/>
+
+                    <TextBlock Text="Chiều dài (m):" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                    <TextBox Text="{Binding Length, Mode=OneWay}" Grid.Row="3" Grid.Column="1" Margin="5" IsReadOnly="True" Background="#F0F0F0"/>
+                </Grid>
+            </GroupBox>
+        </Grid>
+
+        <Grid Grid.Column="2" Margin="5">
+            <DockPanel>
+                <Button Content="Run Calculation"
+                    Click="btnRun_Click"
+                    DockPanel.Dock="Bottom"
+                    Height="35" Margin="5"
+                    Background="#007ACC"
+                    Foreground="White"
+                    FontWeight="Bold"/>
+                <GroupBox Header="Calculation Results">
+                    <DataGrid x:Name="dataGridResult" 
+                          AutoGenerateColumns="False"
+                          Margin="5" Background="White"
+                          HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Width="50" Binding="{Binding MemberID}"/>
+                            <DataGridTextColumn Header="Section" Width="*" Binding="{Binding Section}"/>
+                            <DataGridTextColumn Header="Ratio" Width="60" Binding="{Binding Ratio}"/>
+                            <DataGridTextColumn Header="Status" Width="60" Binding="{Binding Status}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </GroupBox>
+            </DockPanel>
+        </Grid>
     </Grid>
 </Window>
