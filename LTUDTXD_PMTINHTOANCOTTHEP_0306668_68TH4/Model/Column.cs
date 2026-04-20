@@ -21,6 +21,12 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model
             public double E { get; set; }      // MPa
             public double Yc { get; set; }     // Hệ số
 
+            // 🔹 Hình học
+            public double H { get; set; }      // mm
+            public double B { get; set; }      // mm
+            public double Tf { get; set; }     // mm
+            public double Ix { get; set; }     // mm4
+            public double Iy { get; set; }     // mm4
         }
 
     }
