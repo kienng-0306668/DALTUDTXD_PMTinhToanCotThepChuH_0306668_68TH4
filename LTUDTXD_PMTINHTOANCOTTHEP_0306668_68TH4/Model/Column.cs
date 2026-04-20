@@ -6,7 +6,19 @@ using System.Threading.Tasks;
 
 namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model
 {
-    internal class Column
+   namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model
     {
+        public class Column
+        {
+            // 🔹 Thông tin chung
+            public string MemberID { get; set; }
+            public string Section { get; set; }
+            public string Material { get; set; }
+            public double Length { get; set; }
+
+
+
+        }
+
     }
 }
