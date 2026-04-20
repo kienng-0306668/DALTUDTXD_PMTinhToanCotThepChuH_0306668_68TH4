@@ -27,6 +27,15 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model
             public double Tf { get; set; }     // mm
             public double Ix { get; set; }     // mm4
             public double Iy { get; set; }     // mm4
+
+            // 🔹 Nội lực
+            public double N { get; set; }      // kN
+            public double Mx { get; set; }     // kNm
+            public double My { get; set; }     // kNm
+
+            // 🔹 Chiều dài tính toán
+            public double Lox { get; set; }    // m
+            public double Loy { get; set; }    // m
         }
 
     }
