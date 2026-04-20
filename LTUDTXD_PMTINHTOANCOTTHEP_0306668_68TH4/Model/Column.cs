@@ -16,7 +16,10 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model
             public string Material { get; set; }
             public double Length { get; set; }
 
-
+            // 🔹 Vật liệu
+            public double Fy { get; set; }     // MPa
+            public double E { get; set; }      // MPa
+            public double Yc { get; set; }     // Hệ số
 
         }
 
