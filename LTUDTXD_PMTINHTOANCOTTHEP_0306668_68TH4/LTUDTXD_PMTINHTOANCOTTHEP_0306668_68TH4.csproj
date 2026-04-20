@@ -69,6 +69,9 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Model\Column.cs" />
+    <Compile Include="Model\KetQua.cs" />
+    <Compile Include="Model\TinhToan.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -96,7 +99,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Icon\" />
-    <Folder Include="Model\" />
     <Folder Include="ViewModel\" />
     <Folder Include="View\" />
   </ItemGroup>
