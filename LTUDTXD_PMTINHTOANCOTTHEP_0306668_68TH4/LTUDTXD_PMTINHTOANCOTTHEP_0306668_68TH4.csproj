@@ -36,7 +36,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="ETABSv1">
-      <HintPath>..\..\..\..\Etabs\ETABSv1.dll</HintPath>
+      <HintPath>..\..\..\..\..\..\Program Files\Computers and Structures\ETABS 21\ETABSv1.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -122,8 +122,23 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
-    <Folder Include="Icon\" />
+    <Resource Include="Icons\3D.ico" />
+    <Resource Include="Icons\Blueprint.ico" />
+    <Resource Include="Icons\Connect.ico" />
+    <Resource Include="Icons\External Link.ico" />
+    <Resource Include="Icons\Folder.ico" />
+    <Resource Include="Icons\Link.ico" />
+    <Resource Include="Icons\List.ico" />
+    <Resource Include="Icons\Microsoft Excel.ico" />
+    <Resource Include="Icons\PDF.ico" />
+    <Resource Include="Icons\Pin.ico" />
+    <Resource Include="Icons\Play.ico" />
+    <Resource Include="Icons\Save.ico" />
+    <Resource Include="Icons\Steel I Beam.ico" />
+    <Resource Include="Icons\Zoom In.ico" />
+    <Resource Include="Icons\Zoom Out.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
