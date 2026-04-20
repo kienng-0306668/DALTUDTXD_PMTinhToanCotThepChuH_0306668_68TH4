@@ -6,7 +6,11 @@ using System.Threading.Tasks;
 
 namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model
 {
-    internal class KetQua
+    public class KetQua
     {
+        public string MemberID { get; set; }
+        public string Section { get; set; }
+        public double Ratio { get; set; }
+        public string Status { get; set; }
     }
 }
