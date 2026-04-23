@@ -28,5 +28,19 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4
         {
 
         }
+        public void UpdateConnectionStatus(bool isConnected)
+        {
+            if (isConnected)
+            {
+                StatusCircle.Fill = System.Windows.Media.Brushes.LimeGreen;
+                StatusText.Text = "Connected";
+            }
+            else
+            {
+                StatusCircle.Fill = System.Windows.Media.Brushes.Gray;
+                StatusText.Text = "Disconnected";
+            }
+        }
+
     }
 }

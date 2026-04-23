@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Remoting.Metadata.W3cXsd2001;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -35,6 +36,26 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
         }
         private async void btnEtabs_Click(object sender, RoutedEventArgs e)
         {
+            pbLoading.Visibility = Visibility.Visible;
+            txtLoadingStatus.Visibility = Visibility.Visible;
+
+            try
+            {
+               MessageBox.Show("Đã kết nối ETABS thành công!", "Kết nối Etabs");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không kết nối được ETABS!\n" + ex.Message);
+
+                var mainWindow = Window.GetWindow(this) as MainWindow;
+                if (mainWindow != null)
+                    mainWindow.UpdateConnectionStatus(false);
+            }
+            finally
+            {
+                pbLoading.Visibility = Visibility.Collapsed;
+                txtLoadingStatus.Visibility = Visibility.Collapsed;
+            }
         }
         private void btnVatLieu_Click(object sender, RoutedEventArgs e)
         {
