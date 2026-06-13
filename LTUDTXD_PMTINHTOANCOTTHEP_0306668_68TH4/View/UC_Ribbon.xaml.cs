@@ -60,7 +60,7 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
         private void btnVatLieu_Click(object sender, RoutedEventArgs e)
         {
 
-          
+          MessageBox.Show("Đang chuyển sang chế độ xem Vật Liệu.");
         }
 
         private void btnThongSo_Click(object sender, RoutedEventArgs e)
@@ -69,22 +69,14 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
 
         private void btnMatBang_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Đang chuyển sang chế độ xem Mặt Bằng.");
+            MessageBox.Show("Đang chuyển sang chế độ xem Mặt Bằng");
         }
 
         private void btn3D_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Đang chuyển sang chế độ xem 3D.");
+            MessageBox.Show("Đang chuyển sang chế độ xem 3D");
         }
 
-        private void btnZoomIn_Click(object sender, RoutedEventArgs e)
-        {
-            // Code xử lý phóng to
-        }
 
-        private void btnZoomOut_Click(object sender, RoutedEventArgs e)
-        {
-            // Code xử lý thu nhỏ
-        }
     }
 }

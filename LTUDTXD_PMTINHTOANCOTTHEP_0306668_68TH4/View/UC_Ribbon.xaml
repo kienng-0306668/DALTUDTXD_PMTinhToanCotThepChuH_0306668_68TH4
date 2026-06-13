@@ -30,18 +30,6 @@
                     <RibbonButton Label="Hiển thị 3D" Click="btn3D_Click" LargeImageSource="/Icons/3D.ico" />
                 </RibbonGroup>
 
-                <RibbonGroup Header="Thao Tác">
-                    <RibbonButton Label="Zoom In" Click="btnZoomIn_Click" LargeImageSource="/Icons/Zoom In.ico" />
-                    <RibbonButton Label="Zoom Out" Click="btnZoomOut_Click" LargeImageSource="/Icons/Zoom Out.ico" />
-                </RibbonGroup>
-
-
-            </RibbonTab>
-
-            <RibbonTab Header="Thiết Kế">
-                <RibbonGroup Header="Tính toán">
-                    <RibbonButton Label="Chạy Thiết Kế" LargeImageSource="/Icons/Play.ico" />
-                </RibbonGroup>
             </RibbonTab>
 
             <RibbonTab Header="Xuất">

@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="H-beam column calculation software" Height="450" Width="800">
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -16,7 +16,7 @@
 
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="1*" />
+            <ColumnDefinition Width="1.2*" />
             <ColumnDefinition Width="1.5*" />
             <ColumnDefinition Width="1.2*" />
         </Grid.ColumnDefinitions>
@@ -49,7 +49,7 @@
                 </ListBox>
             </GroupBox>
 
-            <GroupBox Header="Thông số chi tiết" Grid.Row="1" Margin="0,5,0,0">
+                <GroupBox Header="Detailed specs" Grid.Row="1" Margin="0,5,0,0">
                 <Grid DataContext="{Binding SelectedItem, ElementName=lstColumns}" Margin="5">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
@@ -62,15 +62,15 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <TextBlock Text="Tên cột:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                        <TextBlock Text="Column name:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
                     <TextBox Text="{Binding MemberID, Mode=OneWay}" Grid.Row="0" Grid.Column="1" Margin="5" IsReadOnly="True" Background="#F0F0F0"/>
 
-                    <TextBlock Text="Tiết diện:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                        <TextBlock Text="Section:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
                     <TextBox Text="{Binding Section, Mode=OneWay}" Grid.Row="1" Grid.Column="1" Margin="5" IsReadOnly="True" Background="#F0F0F0"/>
-                    <TextBlock Text="Vật liệu:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                        <TextBlock Text="Material:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
                     <TextBox Text="{Binding Material, Mode=OneWay}" Grid.Row="2" Grid.Column="1" Margin="5" IsReadOnly="True" Background="#F0F0F0"/>
 
-                    <TextBlock Text="Chiều dài (m):" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                        <TextBlock Text="Height(m):" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
                     <TextBox Text="{Binding Length, Mode=OneWay}" Grid.Row="3" Grid.Column="1" Margin="5" IsReadOnly="True" Background="#F0F0F0"/>
                 </Grid>
             </GroupBox>
