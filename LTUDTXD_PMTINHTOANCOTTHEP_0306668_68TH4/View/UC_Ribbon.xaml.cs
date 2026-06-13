@@ -41,11 +41,11 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
 
             try
             {
-               MessageBox.Show("Đã kết nối ETABS thành công!", "Kết nối Etabs");
+               MessageBox.Show("Successfully connected to ETABS!", "Connect Etabs");
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không kết nối được ETABS!\n" + ex.Message);
+                MessageBox.Show("Can't connect to ETABS!\n" + ex.Message);
 
                 var mainWindow = Window.GetWindow(this) as MainWindow;
                 if (mainWindow != null)
@@ -60,31 +60,24 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
         private void btnVatLieu_Click(object sender, RoutedEventArgs e)
         {
 
-          
+          MessageBox.Show("Đang chuyển sang chế độ xem Vật Liệu.");
         }
 
         private void btnThongSo_Click(object sender, RoutedEventArgs e)
         {
+            MessageBox.Show("Đang chuyển sang chế độ xem Thông Số.");
         }
 
         private void btnMatBang_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Đang chuyển sang chế độ xem Mặt Bằng.");
+            MessageBox.Show("Đang chuyển sang chế độ xem Mặt Bằng");
         }
 
         private void btn3D_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Đang chuyển sang chế độ xem 3D.");
+            MessageBox.Show("Đang chuyển sang chế độ xem 3D");
         }
 
-        private void btnZoomIn_Click(object sender, RoutedEventArgs e)
-        {
-            // Code xử lý phóng to
-        }
 
-        private void btnZoomOut_Click(object sender, RoutedEventArgs e)
-        {
-            // Code xử lý thu nhỏ
-        }
     }
 }
