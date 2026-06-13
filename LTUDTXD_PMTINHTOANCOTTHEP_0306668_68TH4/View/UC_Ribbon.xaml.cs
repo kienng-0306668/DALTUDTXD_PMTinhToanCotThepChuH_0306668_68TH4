@@ -65,6 +65,7 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
 
         private void btnThongSo_Click(object sender, RoutedEventArgs e)
         {
+            MessageBox.Show("Đang chuyển sang chế độ xem Thông Số.");
         }
 
         private void btnMatBang_Click(object sender, RoutedEventArgs e)
