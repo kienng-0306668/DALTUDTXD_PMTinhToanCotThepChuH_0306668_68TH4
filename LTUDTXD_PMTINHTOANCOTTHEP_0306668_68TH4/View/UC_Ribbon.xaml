@@ -32,8 +32,8 @@
 
             </RibbonTab>
 
-            <RibbonTab Header="Xuất">
-                <RibbonGroup Header="Báo cáo">
+            <RibbonTab Header="Export">
+                <RibbonGroup Header="Software">
                     <RibbonButton Label="Excel" LargeImageSource="/Icons/Microsoft Excel.ico"/>
                     <RibbonButton Label="PDF" LargeImageSource="/Icons/PDF.ico"/>
                 </RibbonGroup>
@@ -47,7 +47,7 @@
        Margin="5"/>
 
                 <TextBlock x:Name="txtLoadingStatus" 
-     Text="Đang khởi tạo kết nối với phần mềm Etabs..." 
+     Text="Connecting to Etabs......" 
      Visibility="Collapsed" 
      VerticalAlignment="Center"
      Margin="5,0,0,0"/>

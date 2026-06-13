@@ -41,11 +41,11 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
 
             try
             {
-               MessageBox.Show("Đã kết nối ETABS thành công!", "Kết nối Etabs");
+               MessageBox.Show("Successfully connected to ETABS!", "Connect Etabs");
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không kết nối được ETABS!\n" + ex.Message);
+                MessageBox.Show("Can't connect to ETABS!\n" + ex.Message);
 
                 var mainWindow = Window.GetWindow(this) as MainWindow;
                 if (mainWindow != null)
