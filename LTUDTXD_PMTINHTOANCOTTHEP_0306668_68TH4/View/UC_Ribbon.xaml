@@ -8,26 +8,26 @@
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <Ribbon Background="#CCFFFF">
-            <RibbonTab Header="Dữ Liệu">
-                <RibbonGroup Header="Tệp">
-                    <RibbonButton Label="Mở" Click="btnOpen_Click" LargeImageSource="/Icons/Folder.ico" />
-                    <RibbonButton Label="Lưu" Click="btnSave_Click" LargeImageSource="/Icons/Save.ico" />
+            <RibbonTab Header="Data">
+                <RibbonGroup Header="File">
+                    <RibbonButton Label="Open" Click="btnOpen_Click" LargeImageSource="/Icons/Folder.ico" />
+                    <RibbonButton Label="Save" Click="btnSave_Click" LargeImageSource="/Icons/Save.ico" />
                 </RibbonGroup>
 
-                <RibbonGroup Header="Kết nối">
+                <RibbonGroup Header="Connect">
                     <RibbonButton Label ="Etabs API " Click="btnEtabs_Click" LargeImageSource="/Icons/Link.ico" />
                 </RibbonGroup>
 
-                <RibbonGroup Header="Số liệu đầu vào">
-                    <RibbonButton Label="Vật liệu" Click="btnVatLieu_Click" LargeImageSource="/Icons/Steel I Beam.ico"/>
-                    <RibbonButton Label="Thông số" Click="btnThongSo_Click" LargeImageSource="/Icons/List.ico" />
+                <RibbonGroup Header="Input data">
+                    <RibbonButton Label="Material" Click="btnVatLieu_Click" LargeImageSource="/Icons/Steel I Beam.ico"/>
+                    <RibbonButton Label="Specifications" Click="btnThongSo_Click" LargeImageSource="/Icons/List.ico" />
                 </RibbonGroup>
             </RibbonTab>
 
-            <RibbonTab Header="Hiển Thị">
-                <RibbonGroup Header="Góc Nhìn">
-                    <RibbonButton Label="Mặt Bằng " Click="btnMatBang_Click" LargeImageSource="/Icons/Blueprint.ico" />
-                    <RibbonButton Label="Hiển thị 3D" Click="btn3D_Click" LargeImageSource="/Icons/3D.ico" />
+            <RibbonTab Header="Display">
+                <RibbonGroup Header="Perspective">
+                    <RibbonButton Label="2D floor plan" Click="btnMatBang_Click" LargeImageSource="/Icons/Blueprint.ico" />
+                    <RibbonButton Label="3D" Click="btn3D_Click" LargeImageSource="/Icons/3D.ico" />
                 </RibbonGroup>
 
             </RibbonTab>
