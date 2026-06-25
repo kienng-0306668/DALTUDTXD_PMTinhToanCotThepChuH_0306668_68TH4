@@ -4,8 +4,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model
-{
    namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model
     {
         public class Column
@@ -39,4 +37,4 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model
         }
 
     }
-}
+
