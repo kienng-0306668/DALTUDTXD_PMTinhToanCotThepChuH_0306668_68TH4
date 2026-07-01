@@ -52,7 +52,45 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model
                 return false;
             }
         }
+        public bool StartAndOpenFile(string filePath)
+        {
+            try
+            {
+                cHelper myHelper = new Helper();
+                // Khởi tạo một đối tượng phần mềm ETABS hoàn toàn mới
+                cOAPI etabsObj = myHelper.CreateObjectProgID("CSI.ETABS.API.ETABSObject");
 
+                if (etabsObj == null)
+                {
+                    System.Windows.MessageBox.Show("Không thể khởi tạo phần mềm ETABS qua API.", "Lỗi", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
+                    return false;
+                }
+
+                // Ra lệnh bật giao diện ETABS lên màn hình
+                etabsObj.ApplicationStart();
+
+                // Yêu cầu ETABS mở file .edb (chương trình sẽ đứng chờ ở dòng này cho đến khi file mở xong)
+                int ret = etabsObj.SapModel.File.OpenFile(filePath);
+
+                if (ret != 0)
+                {
+                    System.Windows.MessageBox.Show("ETABS đã mở nhưng không thể load file. File có thể bị hỏng, lỗi hoặc khác phiên bản!", "Lỗi load file", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
+                    return false;
+                }
+
+                // Load thành công -> Gán biến đối tượng vào class y hệt như lúc bấm Connect
+                _etabsObject = etabsObj;
+                _sapModel = etabsObj.SapModel;
+
+                System.Windows.MessageBox.Show("Đã mở ETABS và load file thành công!\n\n" + filePath, "Thông báo", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                System.Windows.MessageBox.Show("Lỗi khi mở ETABS qua API: " + ex.Message, "Lỗi", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
+                return false;
+            }
+        }
         public List<string> GetLoadCasesAndCombos()
         {
             List<string> list = new List<string>();
