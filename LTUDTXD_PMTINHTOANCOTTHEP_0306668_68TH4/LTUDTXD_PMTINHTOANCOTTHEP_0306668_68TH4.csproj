@@ -59,6 +59,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Model\EtabsService.cs" />
     <Compile Include="ViewModel\ThôngsoWindow.xaml.cs">
       <DependentUpon>ThôngsoWindow.xaml</DependentUpon>
     </Compile>

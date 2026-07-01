@@ -30,74 +30,70 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4
             InitializeComponent();
         }
 
-        private async void btnRun_Click(object sender, RoutedEventArgs e)
+        private void btnRun_Click(object sender, RoutedEventArgs e) // Sửa lại đúng tên hàm nút bấm của bạn
         {
-            if (_mySapModel == null)
-            {
-                MessageBox.Show("Chưa kết nối với ETABS!", "Thông báo");
-                return;
-            }
-
             try
             {
-                int numberNames = 0;
-                string[] frameNames = Array.Empty<string>();
-
-                // Lấy danh sách tất cả các Frame từ ETABS
-                int ret = _mySapModel.FrameObj.GetNameList(ref numberNames, ref frameNames);
-
-                if (ret != 0 || numberNames == 0)
+                if (_mySapModel == null)
                 {
-                    MessageBox.Show("Không lấy được dữ liệu cấu kiện từ mô hình.", "Thông báo");
+                    System.Windows.MessageBox.Show("Chưa kết nối được với mô hình ETABS!");
                     return;
                 }
 
-                // Tạo danh sách để lưu các cột tìm thấy
-                List<Column> listColumns = new List<Column>();
+                // 🛑 THÔNG BÁO KIỂM TRA 1
+                System.Windows.MessageBox.Show("Bước 1: Bắt đầu quét danh sách cột từ ETABS...");
 
-                foreach (string fName in frameNames)
+                EtabsService etabsService = new EtabsService(_mySapModel);
+                List<Column> listColumns = etabsService.GetColumns();
+
+                // Kiểm tra xem có bốc được cột nào không
+                if (listColumns == null || listColumns.Count == 0)
                 {
-                    eFrameDesignOrientation orientation = eFrameDesignOrientation.Null;
-                    _mySapModel.FrameObj.GetDesignOrientation(fName, ref orientation);
-
-                    // Chỉ lọc lấy các cấu kiện là Cột
-                    if (orientation == eFrameDesignOrientation.Column)
-                    {
-                        string propName = "";
-                        string sAuto = "";
-                        _mySapModel.FrameObj.GetSection(fName, ref propName, ref sAuto);
-
-                        // --- PHẦN TÍNH TOÁN RATIO ---
-                        // Tạm thời để mặc định/giả lập, sau này bạn viết hàm tính toán cốt thép 
-                        // dựa vào lực lấy từ ETABS để tính ra Ratio thực tế nhé.
-                        double dummyRatio = Math.Round(new Random().NextDouble() * 1.5, 2);
-                        string status = dummyRatio <= 1.0 ? "OK" : "NG";
-
-                        // Thêm vào danh sách đối tượng
-                        listColumns.Add(new Column
-                        {
-                            MemberID = fName,
-                            Section = propName,
-                            // ...other properties if needed...
-                            // Ratio and Status are not part of Column, so remove them or add them to Column class if needed
-                        });
-                    }
+                    System.Windows.MessageBox.Show("DỪNG LẠI: Hàm GetColumns() trả về 0 cột! Không có cấu kiện nào để tính. Hãy kiểm tra lại hàm GetColumns().");
+                    return;
                 }
 
-                // Đổ dữ liệu vào DataGrid trên giao diện
-                // Giả sử dataGridResult là x:Name của bảng Calculation Results ngoài XAML
-                dataGridResult.ItemsSource = listColumns;
+                // 🛑 THÔNG BÁO KIỂM TRA 2
+                System.Windows.MessageBox.Show($"Bước 2: Tìm thấy {listColumns.Count} cột. Tiến hành lấy nội lực từ ETABS...");
 
-                // Tương tự cho bảng Column Selection nếu muốn hiển thị danh sách tương đương
-                // dgColumnSelection.ItemsSource = listColumns; 
+                // Gán kích thước mẫu để test thuật toán
+                foreach (var col in listColumns)
+                {
+                    col.B= 300; // mm
+                    col.H = 400; // mm
+                }
 
-                MessageBox.Show($"Đã đồng bộ thành công {listColumns.Count} cột từ ETABS lên bảng tính toán!", "Xong");
+                // Gọi hàm bốc nội lực theo Load Case (Đảm bảo truyền đúng tên, ví dụ "DEAD")
+                etabsService.UpdateForcesByLoadCase(listColumns, "DEAD");
+
+                // 🛑 THÔNG BÁO KIỂM TRA 3
+                System.Windows.MessageBox.Show("Bước 3: Đang đẩy dữ liệu vào hàm TinhToan.KiemTraCot...");
+
+                List<KetQua> ketQuaTinhToan = TinhToan.KiemTraCot(listColumns);
+
+                // SỬA CHỖ NÀY: Kiểm tra xem danh sách kết quả có phần tử nào không trước khi gọi [0]
+                if (ketQuaTinhToan == null || ketQuaTinhToan.Count == 0)
+                {
+                    System.Windows.MessageBox.Show("DỪNG LẠI: Hàm TinhToan.KiemTraCot tính xong nhưng trả về danh sách rỗng!");
+                    return;
+                }
+
+                // Nếu có dữ liệu rồi thì mới hiển thị phần tử [0] để tránh sập code
+                System.Windows.MessageBox.Show($"THÀNH CÔNG! Đã tính toán xong {ketQuaTinhToan.Count} cột.\n" +
+                                                $"Cột đầu tiên có Ratio = {ketQuaTinhToan[0].Ratio} | Status = {ketQuaTinhToan[0].Status}");
+
+                dataGridResult.ItemsSource = null;
+                dataGridResult.ItemsSource = ketQuaTinhToan;
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi hiển thị dữ liệu lên bảng:\n" + ex.Message, "Lỗi");
+                // 🔴 ĐÂY LÀ LƯỚI HỨNG LỖI: Nếu code bị sập ở bất kỳ dòng nào, nó sẽ hiện nguyên hình ở đây!
+                System.Windows.MessageBox.Show($"CODE BỊ SẬP GIỮA CHỪNG!\n" +
+                                                $"Nguyên nhân lỗi: {ex.Message}\n\n" +
+                                                $"Vị trí lỗi (StackTrace): {ex.StackTrace}");
             }
         }
+
 
         public void UpdateConnectionStatus(bool isConnected)
         {

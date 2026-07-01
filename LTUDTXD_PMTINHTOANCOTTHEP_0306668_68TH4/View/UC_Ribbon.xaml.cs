@@ -18,40 +18,38 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
         private void btnOpen_Click(object sender, RoutedEventArgs e) { }
         private void btnSave_Click(object sender, RoutedEventArgs e) { }
 
-        private async void btnEtabs_Click(object sender, RoutedEventArgs e)
+        private void btnEtabs_Click(object sender, RoutedEventArgs e)
         {
+            // Hiển thị loading (nếu có hiệu ứng)
             pbLoading.Visibility = Visibility.Visible;
             txtLoadingStatus.Visibility = Visibility.Visible;
 
             try
             {
-                cOAPI etabsObject = null;
-                cSapModel mySapModel = null;
+                // 🔹 Sử dụng chính Helper của thư viện ETABS để bốc đối tượng đang chạy
+                cHelper myHelper = new Helper();
 
-                // Sử dụng Task.Run để tránh đơ giao diện
-                await Task.Run(() =>
-                {
-                    // Sử dụng hàm GetActiveObjectCustom tự viết ở dưới thay cho Marshal.GetActiveObject
-                    object progObj = GetActiveObjectCustom("CSI.ETABS.API.ETABSObject");
-                    if (progObj != null)
-                    {
-                        etabsObject = (cOAPI)progObj;
-                        mySapModel = etabsObject.SapModel;
-                    }
-                    else
-                    {
-                        throw new Exception("Không tìm thấy tiến trình ETABS đang chạy trong hệ thống (ROT).");
-                    }
-                });
+                // Hàm GetObject này bản chất chính là đi tìm trong ROT tương tự hàm custom của bạn
+                cOAPI etabsObject = myHelper.GetObject("CSI.ETABS.API.ETABSObject");
 
-                var mainWindow = Window.GetWindow(this) as MainWindow;
-                if (mainWindow != null)
+                if (etabsObject != null)
                 {
-                    mainWindow.SetSapModel(mySapModel);
-                    mainWindow.UpdateConnectionStatus(true);
+                    cSapModel mySapModel = etabsObject.SapModel;
+
+                    // Truyền mô hình về MainWindow trên cùng một luồng STA an toàn tuyệt đối
+                    var mainWindow = Window.GetWindow(this) as MainWindow;
+                    if (mainWindow != null)
+                    {
+                        mainWindow.SetSapModel(mySapModel);
+                        mainWindow.UpdateConnectionStatus(true);
+                    }
+
+                    MessageBox.Show("Đã kết nối ETABS thành công!", "Thông báo");
                 }
-
-                MessageBox.Show("Đã kết nối ETABS thành công!", "OK");
+                else
+                {
+                    throw new Exception("Không tìm thấy tiến trình ETABS nào đang mở.");
+                }
             }
             catch (Exception ex)
             {
@@ -63,12 +61,11 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
             }
             finally
             {
+                // Ẩn hiệu ứng loading
                 pbLoading.Visibility = Visibility.Collapsed;
                 txtLoadingStatus.Visibility = Visibility.Collapsed;
             }
         }
-
-        // 🔥 HÀM THAY THẾ CHO MARSHAL.GETACTIVEOBJECT TRÊN .NET CORE / .NET NEW
         private static object GetActiveObjectCustom(string progId)
         {
             Guid clsid;

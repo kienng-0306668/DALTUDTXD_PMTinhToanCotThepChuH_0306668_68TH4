@@ -91,11 +91,13 @@
                           Margin="5" Background="White"
                           HeadersVisibility="Column">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" Width="50" Binding="{Binding MemberID}"/>
-                            <DataGridTextColumn Header="Section" Width="*" Binding="{Binding Section}"/>
-                            <DataGridTextColumn Header="Ratio" Width="60" Binding="{Binding Ratio}"/>
-                            <DataGridTextColumn Header="Status" Width="60" Binding="{Binding Status}"/>
-                        </DataGrid.Columns>
+                                <DataGridTextColumn Header="Tên Cột" Binding="{Binding ColumnLabel}" Width="120"/>
+                                <DataGridTextColumn Header="Lực dọc N (kN)" Binding="{Binding N}" Width="100"/>
+                                <DataGridTextColumn Header="Momen Mx (kN.m)" Binding="{Binding Mx}" Width="100"/>
+                                <DataGridTextColumn Header="Momen My (kN.m)" Binding="{Binding My}" Width="100"/>
+                                <DataGridTextColumn Header="Hệ số Ratio" Binding="{Binding Ratio, StringFormat={}{0:F3}}" Width="100"/>
+                                <DataGridTextColumn Header="Trạng thái" Binding="{Binding Status}" Width="100"/>
+                            </DataGrid.Columns>
                     </DataGrid>
                 </GroupBox>
             </DockPanel>
