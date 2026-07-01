@@ -4,8 +4,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model
-{
    namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model
     {
         public class Column
@@ -15,9 +13,10 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model
             public string Section { get; set; }
             public string Material { get; set; }
             public double Length { get; set; }
+            public string ColumnLabel { get; set; }  // Nhãn cột (ví dụ: C1, C2, ...)
 
-            // 🔹 Vật liệu
-            public double Fy { get; set; }     // MPa
+        // 🔹 Vật liệu
+        public double Fy { get; set; }     // MPa
             public double E { get; set; }      // MPa
             public double Yc { get; set; }     // Hệ số
 
@@ -36,7 +35,24 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model
             // 🔹 Chiều dài tính toán
             public double Lox { get; set; }    // m
             public double Loy { get; set; }    // m
-        }
+
+            // 🔹 Chuyển vị đỉnh cột (m)
+            public double U1_TT { get; set; }  // Tĩnh tải theo X
+            public double U2_TT { get; set; }  // Tĩnh tải theo Y
+            public double U1_G { get; set; }   // Gió theo X
+            public double U2_G { get; set; }   // Gió theo Y
+
+            // Tổng hợp chuyển vị đỉnh (m)
+            public double DeltaX { get { return Math.Abs(U1_TT) + Math.Abs(U1_G); } }
+            public double DeltaY { get { return Math.Abs(U2_TT) + Math.Abs(U2_G); } }
+
+            // Tỷ lệ chuyển vị / chiều cao (1/230 ≈ 0.00435)
+            public double RatioX { get { return Length > 0 ? DeltaX / Length : 0; } }
+            public double RatioY { get { return Length > 0 ? DeltaY / Length : 0; } }
+            public double MaxRatio { get { return Math.Max(RatioX, RatioY); } }
+
+            public string CheckStatus { get { return MaxRatio <= (1.0 / 230.0) ? "Thỏa mãn" : "Không TM"; } }
+    }
 
     }
-}
+
