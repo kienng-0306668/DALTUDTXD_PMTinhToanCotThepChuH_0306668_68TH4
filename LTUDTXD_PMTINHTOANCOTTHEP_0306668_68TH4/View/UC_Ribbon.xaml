@@ -7,6 +7,53 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
+        <Ribbon Background="#CCFFFF">
+            <RibbonTab Header="Data">
+                <RibbonGroup Header="File">
+                    <RibbonButton Label="Open" Click="btnOpen_Click" LargeImageSource="/Icons/Folder.ico" />
+                    <RibbonButton Label="Save" Click="btnSave_Click" LargeImageSource="/Icons/Save.ico" />
+                </RibbonGroup>
+
+                <RibbonGroup Header="Connect">
+                    <RibbonButton Label ="Etabs API " Click="btnEtabs_Click" LargeImageSource="/Icons/Link.ico" />
+                </RibbonGroup>
+
+                <RibbonGroup Header="Input data">
+                    <RibbonButton Label="Material" Click="btnVatLieu_Click" LargeImageSource="/Icons/Steel I Beam.ico"/>
+                    <RibbonButton Label="Specifications" Click="btnThongSo_Click" LargeImageSource="/Icons/List.ico" />
+                </RibbonGroup>
+            </RibbonTab>
+
+            <RibbonTab Header="Display">
+                <RibbonGroup Header="Perspective">
+                    <RibbonButton Label="2D floor plan" Click="btnMatBang_Click" LargeImageSource="/Icons/Blueprint.ico" />
+                    <RibbonButton Label="3D" Click="btn3D_Click" LargeImageSource="/Icons/3D.ico" />
+                </RibbonGroup>
+
+            </RibbonTab>
+
+            <RibbonTab Header="Export">
+                <RibbonGroup Header="Software">
+                    <RibbonButton Label="Excel" LargeImageSource="/Icons/Microsoft Excel.ico"/>
+                    <RibbonButton Label="PDF" LargeImageSource="/Icons/PDF.ico"/>
+                </RibbonGroup>
+            </RibbonTab>
+        </Ribbon>
             
+
+            <StatusBar VerticalAlignment="Bottom" Background="Transparent">
+                <ProgressBar x:Name="pbLoading" 
+                   Width="150" Height="15" 
+                   IsIndeterminate="True" 
+                   Visibility="Collapsed" 
+                   Margin="5"/>
+
+                <TextBlock x:Name="txtLoadingStatus" 
+                    Text="Connecting to Etabs......" 
+                    Visibility="Collapsed" 
+                    VerticalAlignment="Center"
+                    Margin="5,0,0,0"/> 
+            </StatusBar>
+        
     </Grid>
 </UserControl>
