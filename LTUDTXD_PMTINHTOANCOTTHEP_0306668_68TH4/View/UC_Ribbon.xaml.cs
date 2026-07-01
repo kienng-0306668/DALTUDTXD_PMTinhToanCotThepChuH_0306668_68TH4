@@ -15,7 +15,36 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
             InitializeComponent();
         }
 
-        private void btnOpen_Click(object sender, RoutedEventArgs e) { }
+        private void btnOpen_Click(object sender, RoutedEventArgs e)
+        {
+            Microsoft.Win32.OpenFileDialog openFileDialog = new Microsoft.Win32.OpenFileDialog();
+
+            openFileDialog.Title = "Chọn file ETABS cần mở";
+
+            // Thêm tùy chọn "All Files (*.*)" vào bộ lọc
+            openFileDialog.Filter = "ETABS Files (*.edb)|*.edb|All Files (*.*)|*.*";
+
+            bool? result = openFileDialog.ShowDialog();
+
+            if (result == true)
+            {
+                string selectedFilePath = openFileDialog.FileName;
+
+                // Lấy đuôi file và chuyển về chữ thường
+                string fileExtension = System.IO.Path.GetExtension(selectedFilePath).ToLower();
+
+                // Kiểm tra định dạng
+                if (fileExtension == ".edb")
+                {
+                    MessageBox.Show("Mở file ETABS thành công:\n" + selectedFilePath, "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                else
+                {
+                    // Báo lỗi khi người dùng chọn "All Files" và mở một file không phải .edb
+                    MessageBox.Show("Lỗi: Định dạng file không hợp lệ!\nVui lòng chỉ chọn file của ETABS (.edb).", "Lỗi định dạng", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
         private void btnSave_Click(object sender, RoutedEventArgs e) { }
 
         private void btnEtabs_Click(object sender, RoutedEventArgs e)
