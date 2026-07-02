@@ -99,7 +99,7 @@
                                     </DataGridTextColumn.ElementStyle>
                                 </DataGridTextColumn>
 
-                                <DataGridTextColumn Header="Trạng thái" Binding="{Binding Status}" Width="90" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Trạng thái" Binding="{Binding StatusBen}" Width="90" IsReadOnly="True"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </GroupBox>
