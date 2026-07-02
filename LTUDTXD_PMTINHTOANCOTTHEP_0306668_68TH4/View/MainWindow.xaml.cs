@@ -30,7 +30,7 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4
             InitializeComponent();
         }
 
-        private void btnRun_Click(object sender, RoutedEventArgs e) // Sửa lại đúng tên hàm nút bấm của bạn
+        private void btnRun_Click(object sender, RoutedEventArgs e)
         {
             try
             {
@@ -40,61 +40,102 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4
                     return;
                 }
 
-                // 🛑 THÔNG BÁO KIỂM TRA 1
-                System.Windows.MessageBox.Show("Bước 1: Bắt đầu quét danh sách cột từ ETABS...");
-
+                // 1. Lấy danh sách cột từ ETABS
                 EtabsService etabsService = new EtabsService(_mySapModel);
                 List<Column> listColumns = etabsService.GetColumns();
 
-                // Kiểm tra xem có bốc được cột nào không
                 if (listColumns == null || listColumns.Count == 0)
                 {
-                    System.Windows.MessageBox.Show("DỪNG LẠI: Hàm GetColumns() trả về 0 cột! Không có cấu kiện nào để tính. Hãy kiểm tra lại hàm GetColumns().");
+                    System.Windows.MessageBox.Show("Không tìm thấy dữ liệu cột nào từ ETABS!");
                     return;
                 }
 
-                // 🛑 THÔNG BÁO KIỂM TRA 2
-                System.Windows.MessageBox.Show($"Bước 2: Tìm thấy {listColumns.Count} cột. Tiến hành lấy nội lực từ ETABS...");
-
-                // Gán kích thước mẫu để test thuật toán
+                // Gán tiết diện mẫu hình học phẳng
                 foreach (var col in listColumns)
                 {
-                    col.B= 300; // mm
+                    col.B = 300; // mm
                     col.H = 400; // mm
                 }
 
-                // Gọi hàm bốc nội lực theo Load Case (Đảm bảo truyền đúng tên, ví dụ "DEAD")
+                // Bốc nội lực từ ETABS (LoadCase DEAD)
                 etabsService.UpdateForcesByLoadCase(listColumns, "DEAD");
 
-                // 🛑 THÔNG BÁO KIỂM TRA 3
-                System.Windows.MessageBox.Show("Bước 3: Đang đẩy dữ liệu vào hàm TinhToan.KiemTraCot...");
-
-                List<KetQua> ketQuaTinhToan = TinhToan.KiemTraCot(listColumns);
-
-                // SỬA CHỖ NÀY: Kiểm tra xem danh sách kết quả có phần tử nào không trước khi gọi [0]
-                if (ketQuaTinhToan == null || ketQuaTinhToan.Count == 0)
-                {
-                    System.Windows.MessageBox.Show("DỪNG LẠI: Hàm TinhToan.KiemTraCot tính xong nhưng trả về danh sách rỗng!");
-                    return;
-                }
-
-                // Nếu có dữ liệu rồi thì mới hiển thị phần tử [0] để tránh sập code
-                System.Windows.MessageBox.Show($"THÀNH CÔNG! Đã tính toán xong {ketQuaTinhToan.Count} cột.\n" +
-                                                $"Cột đầu tiên có Ratio = {ketQuaTinhToan[0].Ratio} | Status = {ketQuaTinhToan[0].Status}");
+                // =================================================================
+                // LUỒNG 1: ĐỔ DỮ LIỆU VÀO BẢNG PHẢI - "KIỂM TRA CHUYỂN VỊ" (dataGridResult)
+                // Gọi chính xác hàm TinhToan.KiemTraCot của bạn
+                // =================================================================
+                List<KetQua> ketQuaChuyenVi = TinhToan.KiemTraCot(listColumns);
 
                 dataGridResult.ItemsSource = null;
-                dataGridResult.ItemsSource = ketQuaTinhToan;
+                dataGridResult.ItemsSource = ketQuaChuyenVi;
+
+                // =================================================================
+                // LUỒNG 2: ĐỔ DỮ LIỆU VÀO BẢNG TRÁI - "KIỂM TRA BỀN" (dataGridResult0)
+                // Tính toán các hệ số bền phẳng theo TCVN 5575
+                // =================================================================
+                List<KetQua> ketQuaBen = new List<KetQua>();
+
+                double f = 215.0;            // Cường độ chịu uốn nén (N/mm2)
+                double fv = 0.58 * f;        // Cường độ chịu cắt (N/mm2)
+                double gamma_c = 1.0;
+                double c = 1.05;
+
+                foreach (var col in listColumns)
+                {
+                    double b_mm = col.B <= 0 ? 300 : col.B;
+                    double h_mm = col.H <= 0 ? 400 : col.H;
+
+                    // ĐÃ SỬA: Xóa chữ public thừa ở đây để hết lỗi biên dịch
+                    double A = b_mm * h_mm;
+                    double W = (b_mm * h_mm * h_mm) / 6.0;
+
+                    double lucDocN = Math.Abs(col.N);
+                    double moMenM = Math.Abs(col.Mx);
+
+                    // Tạm để lực cắt bằng 0 nếu class Column của bạn chưa bốc dữ liệu Q từ ETABS
+                    double lucCatQ = col.Q;
+
+                    // 1. KIỂM TRA CHỊU NÉN UỐN
+                    double sigma = (lucDocN * 1000.0) / A + (moMenM * 1000000.0) / (c * W);
+                    double ratioNenUon = Math.Round(sigma / (f * gamma_c), 3);
+
+                    // 2. KIỂM TRA CHỊU CẮT
+                    double tau = 1.5 * (lucCatQ * 1000.0) / A;
+                    double ratioCat = Math.Round(tau / (fv * gamma_c), 3);
+
+                    // 3. KIỂM TRA UỐN CẮT ĐỒNG THỜI (Ứng suất tương đương)
+                    double sigma_td = Math.Sqrt(Math.Pow(sigma, 2) + 3 * Math.Pow(tau, 2));
+                    double ratioUonCat = Math.Round(sigma_td / (1.15 * f * gamma_c), 3);
+
+                    // Tìm tỉ số lớn nhất để đánh giá trạng thái chung
+                    double ratioMax = Math.Max(ratioNenUon, Math.Max(ratioCat, ratioUonCat));
+                    string statusben = (ratioMax <= 1.0) ? "Đạt" : "KHÔNG ĐẠT";
+
+                    ketQuaBen.Add(new KetQua
+                    {
+                        ColumnLabel = col.ColumnLabel,
+                        N = Math.Round(col.N, 2),
+                        Mx = Math.Round(col.Mx, 2),   // Khớp {Binding Mx} hiển thị lên cột M (kN.m) của bảng bền
+                        Q = Math.Round(lucCatQ, 2),   // Khớp {Binding Q} hiển thị lên cột Q (kN)
+                        RatioNenUon = ratioNenUon,
+                        RatioCat = ratioCat,
+                        RatioUonCat = ratioUonCat,
+                        RatioMax = ratioMax,
+                        StatusBen = statusben         // Khớp {Binding StatusBen} trên XAML
+                    });
+                }
+
+                // Đổ chuẩn vào bảng dataGridResult0 (Bảng kiểm tra bền)
+                dataGridResult0.ItemsSource = null;
+                dataGridResult0.ItemsSource = ketQuaBen;
+
+                System.Windows.MessageBox.Show("Tính toán hoàn tất! Đã cập nhật dữ liệu đồng thời lên cả 2 bảng.");
             }
             catch (Exception ex)
             {
-                // 🔴 ĐÂY LÀ LƯỚI HỨNG LỖI: Nếu code bị sập ở bất kỳ dòng nào, nó sẽ hiện nguyên hình ở đây!
-                System.Windows.MessageBox.Show($"CODE BỊ SẬP GIỮA CHỪNG!\n" +
-                                                $"Nguyên nhân lỗi: {ex.Message}\n\n" +
-                                                $"Vị trí lỗi (StackTrace): {ex.StackTrace}");
+                System.Windows.MessageBox.Show($"Lỗi hệ thống:\nChi tiết: {ex.Message}");
             }
         }
-
-
         public void UpdateConnectionStatus(bool isConnected)
         {
             if (isConnected)

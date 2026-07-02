@@ -84,12 +84,22 @@
                       Margin="5" Background="White"
                       HeadersVisibility="Column">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Tên Cột" Binding="{Binding ColumnLabel}" Width="120"/>
-                                <DataGridTextColumn Header="Lực dọc N (kN)" Binding="{Binding N}" Width="100"/>
-                                <DataGridTextColumn Header="Momen Mx (kN.m)" Binding="{Binding Mx}" Width="100"/>
-                                <DataGridTextColumn Header="Momen My (kN.m)" Binding="{Binding My}" Width="100"/>
-                                <DataGridTextColumn Header="Hệ số Ratio" Binding="{Binding Ratio, StringFormat={}{0:F3}}" Width="100"/>
-                                <DataGridTextColumn Header="Trạng thái" Binding="{Binding Status}" Width="100"/>
+                                <DataGridTextColumn Header="Tên Cột" Binding="{Binding ColumnLabel}" Width="110" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="N (kN)" Binding="{Binding N}" Width="65" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="M (kN.m)" Binding="{Binding Mx}" Width="70" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Q (kN)" Binding="{Binding Q}" Width="65" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Ratio Nén Uốn" Binding="{Binding RatioNenUon, StringFormat={}{0:F3}}" Width="100" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Ratio Chịu Cắt" Binding="{Binding RatioCat, StringFormat={}{0:F3}}" Width="100" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Ratio Uốn Cắt" Binding="{Binding RatioUonCat, StringFormat={}{0:F3}}" Width="100" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Ratio Max" Binding="{Binding RatioMax, StringFormat={}{0:F3}}" Width="85" IsReadOnly="True">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="FontWeight" Value="Bold"/>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+
+                                <DataGridTextColumn Header="Trạng thái" Binding="{Binding StatusBen}" Width="90" IsReadOnly="True"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </GroupBox>
@@ -104,7 +114,7 @@
                                 <DataGridTextColumn Header="Lực dọc N (kN)" Binding="{Binding N}" Width="100"/>
                                 <DataGridTextColumn Header="Momen Mx (kN.m)" Binding="{Binding Mx}" Width="100"/>
                                 <DataGridTextColumn Header="Momen My (kN.m)" Binding="{Binding My}" Width="100"/>
-                                <DataGridTextColumn Header="Hệ số Ratio" Binding="{Binding Ratio, StringFormat={}{0:F3}}" Width="100"/>
+                                <DataGridTextColumn Header="Hệ số Cvi" Binding="{Binding Ratio, StringFormat={}{0:F3}}" Width="100"/>
                                 <DataGridTextColumn Header="Trạng thái" Binding="{Binding Status}" Width="100"/>
                             </DataGrid.Columns>
                         </DataGrid>
