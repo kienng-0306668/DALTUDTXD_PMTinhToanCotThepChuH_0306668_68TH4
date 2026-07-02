@@ -135,8 +135,6 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4
             {
                 System.Windows.MessageBox.Show($"Lỗi hệ thống:\nChi tiết: {ex.Message}");
             }
-            lstColumns.ItemsSource = null;
-            lstColumns.ItemsSource = lstColumns;
         }
         public void UpdateConnectionStatus(bool isConnected)
         {

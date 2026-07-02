@@ -191,65 +191,30 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model
             List<Column> codeColumnsList = new List<Column>();
             if (_sapModel == null) return codeColumnsList;
 
-            // Lưu đơn vị cũ và chuyển sang kN, m, C để chiều dài lấy ra chuẩn là MÉT (m)
-            eUnits currentUnits = _sapModel.GetPresentUnits();
-            _sapModel.SetPresentUnits(eUnits.kN_m_C);
+            int numberNames = 0;
+            string[] myNames = null;
 
-            try
+            int ret = _sapModel.FrameObj.GetNameList(ref numberNames, ref myNames);
+
+            if (ret == 0 && numberNames > 0)
             {
-                int numberNames = 0;
-                string[] myNames = null;
-                int ret = _sapModel.FrameObj.GetNameList(ref numberNames, ref myNames);
-
-                if (ret == 0 && numberNames > 0)
+                for (int i = 0; i < numberNames; i++)
                 {
-                    for (int i = 0; i < numberNames; i++)
+                    string frameUniqueName = myNames[i];
+
+                    string label = ""; string story = "";
+                    _sapModel.FrameObj.GetLabelFromName(frameUniqueName, ref label, ref story);
+
+                    if (!string.IsNullOrEmpty(label) && label.StartsWith("C", StringComparison.OrdinalIgnoreCase))
                     {
-                        string frameUniqueName = myNames[i];
+                        Column newCol = new Column();
+                        newCol.MemberID = frameUniqueName;
+                        newCol.ColumnLabel = $"{label} ({story})";
 
-                        string label = ""; string story = "";
-                        _sapModel.FrameObj.GetLabelFromName(frameUniqueName, ref label, ref story);
-
-                        // Lọc chỉ lấy cột (các thanh có Nhãn bắt đầu bằng chữ C)
-                        if (!string.IsNullOrEmpty(label) && label.StartsWith("C", StringComparison.OrdinalIgnoreCase))
-                        {
-                            Column newCol = new Column();
-                            newCol.MemberID = frameUniqueName;
-                            newCol.ColumnLabel = $"{label} ({story})";
-
-                            // 1. Bốc tên tiết diện (Section Name) từ ETABS
-                            string propName = ""; string sAuto = "";
-                            _sapModel.FrameObj.GetSection(frameUniqueName, ref propName, ref sAuto);
-                            newCol.Section = propName;
-
-                            // 2. Bốc tên vật liệu (Material Name) dựa vào tên tiết diện vừa lấy
-                            string matName = "";
-                            if (!string.IsNullOrEmpty(propName))
-                            {
-                                _sapModel.PropFrame.GetMaterial(propName, ref matName);
-                            }
-                            newCol.Material = string.IsNullOrEmpty(matName) ? "Chưa gán" : matName;
-
-                            // 3. Bốc chiều dài thanh (Length) từ ETABS (đơn vị mét do đã set đơn vị ở trên)
-                            double lengthVal = 0;
-                            _sapModel.FrameObj.GetLength(frameUniqueName, ref lengthVal);
-                            newCol.Length = Math.Round(lengthVal, 2);
-
-                            codeColumnsList.Add(newCol);
-                        }
+                        codeColumnsList.Add(newCol);
                     }
                 }
             }
-            catch (Exception ex)
-            {
-                System.Windows.MessageBox.Show("Lỗi khi lấy thông tin chi tiết hình học cột: " + ex.Message);
-            }
-            finally
-            {
-                // Trả lại đơn vị gốc cho ETABS
-                _sapModel.SetPresentUnits(currentUnits);
-            }
-
             return codeColumnsList;
         }
 
