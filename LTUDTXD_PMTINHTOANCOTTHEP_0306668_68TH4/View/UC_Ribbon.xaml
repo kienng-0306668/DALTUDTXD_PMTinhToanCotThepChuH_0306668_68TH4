@@ -36,12 +36,13 @@
                     <RibbonButton Label="Material" Click="btnVatLieu_Click" LargeImageSource="/Icons/Steel I Beam.ico"/>
                     <RibbonButton Label="Specifications" Click="btnThongSo_Click" LargeImageSource="/Icons/List.ico" />
                 </RibbonGroup>
-                <RibbonGroup Header="Check">
-                    <RibbonButton Label="Run Analysis"  LargeImageSource="/Icons/Play.ico"/>
-                    
+                
+                <RibbonGroup >
+                    <RibbonButton Label="Refresh" Click="btnRefresh_Click" LargeImageSource="/Icons/Refresh.ico"/>
+                   
                 </RibbonGroup>
-                
-                
+
+
             </RibbonTab>
 
             <RibbonTab Header="Display">
@@ -54,11 +55,18 @@
            
             <RibbonTab Header="Export">
                 <RibbonGroup Header="Software">
-                    <RibbonButton Label="Excel" LargeImageSource="/Icons/Microsoft Excel.ico"/>
-                    <RibbonButton Label="PDF" LargeImageSource="/Icons/PDF.ico"/>
+                    <RibbonButton Label="Excel"  Click="btnExcel_Click" LargeImageSource="/Icons/Microsoft Excel.ico"/>
+                    <RibbonButton Label="PDF" Click="btnPDF_Click" LargeImageSource="/Icons/PDF.ico"/>
                 </RibbonGroup>
             </RibbonTab>
-           
+            
+            <RibbonTab Header="Support">
+                <RibbonGroup Header="Contact">
+                    <RibbonButton Label="Phone"   LargeImageSource="/Icons/Hot Line.ico"/>
+                </RibbonGroup>
+            </RibbonTab>
+
+
         </Ribbon>
             
 
