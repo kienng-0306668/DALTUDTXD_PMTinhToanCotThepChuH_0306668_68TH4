@@ -243,7 +243,6 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4
 
                             if (ret2 == 0)
                             {
-                                // LƯU Ý: Tùy đơn vị ETABS đang mở mà kết quả có thể là mét (0.4) hoặc mm (400)
                                 // Nếu ETABS đang để mét, bạn hãy thêm * 1000 vào (ví dụ: Math.Round(t3 * 1000, 2))
                                 txtTotalDepth.Text = Math.Round(t3, 2).ToString();
                                 txtTopFlangeWidth.Text = Math.Round(t2, 2).ToString();

@@ -18,13 +18,11 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model
             List<KetQua> danhSachKetQua = new List<KetQua>();
 
             // Giả định cường độ chịu lực tính toán của Thép f = 215 MPa (N/mm2) 
-            // (Bạn có thể thay đổi con số này theo đúng mác thép/mác bê tông đồ án của bạn)
             double f = 215.0;
 
             foreach (var col in columns)
             {
                 // Lấy kích thước tiết diện (Giả định người dùng nhập đơn vị mm trên giao diện WPF)
-                // Nếu chưa nhập thì để mặc định chống lỗi chia cho 0
                 double b_mm = col.B <= 0 ? 300 : col.B;
                 double h_mm = col.H <= 0 ? 300 : col.H;
 
