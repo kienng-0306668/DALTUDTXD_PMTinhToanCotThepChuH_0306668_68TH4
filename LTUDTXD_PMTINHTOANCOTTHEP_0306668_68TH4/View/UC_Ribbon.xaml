@@ -47,7 +47,7 @@
 
             <RibbonTab Header="Display">
                 <RibbonGroup Header="Perspective">
-                    <RibbonButton Label="2D floor plan" Click="btnMatBang_Click" LargeImageSource="/Icons/Blueprint.ico" />
+                    <RibbonButton Label="Hiển thị thông số các tầng" Click="btnMatBang_Click" LargeImageSource="/Icons/Blueprint.ico" />
                     <RibbonButton Label="3D" Click="btn3D_Click" LargeImageSource="/Icons/3D.ico" />
                 </RibbonGroup>
 

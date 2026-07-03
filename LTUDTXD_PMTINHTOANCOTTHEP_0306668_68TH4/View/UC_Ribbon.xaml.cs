@@ -14,6 +14,7 @@ using Microsoft.Win32;
 using ClosedXML.Excel;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
+
 namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
 {
     public partial class UC_Ribbon : UserControl
@@ -21,6 +22,106 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
         public UC_Ribbon()
         {
             InitializeComponent();
+        }
+
+        // Hàm lõi xử lý bốc dữ liệu mặt bằng 2D từ ETABS
+        private void XuLyLayHeTang2D()
+        {
+            try
+            {
+                // 1. Kiểm tra sự tồn tại của cửa sổ chính
+                var mainWindow = Window.GetWindow(this) as MainWindow;
+                if (mainWindow == null)
+                {
+                    MessageBox.Show("Không tìm thấy cửa sổ chính MainWindow!", "Lỗi hệ thống");
+                    return;
+                }
+
+                // 2. Lấy đối tượng kết nối SapModel từ tiến trình ETABS đang active
+                ETABSv1.cSapModel mySapModel = null;
+                try
+                {
+                    cHelper myHelper = new Helper();
+                    cOAPI etabsObject = myHelper.GetObject("CSI.ETABS.API.ETABSObject");
+                    if (etabsObject != null)
+                    {
+                        mySapModel = etabsObject.SapModel;
+                    }
+                }
+                catch
+                {
+                    // Ẩn lỗi nếu bốc trực tiếp thất bại
+                }
+
+                if (mySapModel == null)
+                {
+                    MessageBox.Show("Chưa kết nối được với mô hình ETABS!\nVui lòng nhấn nút 'Kết nối ETABS' màu đỏ trước.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // Bật hiệu ứng chuột xoay chờ
+                System.Windows.Input.Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
+
+                // 3. Khai báo các biến mảng để hứng dữ liệu hệ tầng từ API
+                int numberStories = 0;
+                string[] storyNames = null;
+                double[] storyElevations = null;
+                double[] storyHeights = null;
+                bool[] isMasterStory = null;
+                string[] similarToStory = null;
+                bool[] spliceAbove = null;
+                double[] spliceHeight = null;
+
+                // 4. Gọi hàm API của ETABS bốc danh sách tầng
+                int ret = mySapModel.Story.GetStories(
+                    ref numberStories,
+                    ref storyNames,
+                    ref storyElevations,
+                    ref storyHeights,
+                    ref isMasterStory,
+                    ref similarToStory,
+                    ref spliceAbove,
+                    ref spliceHeight
+                );
+
+                // Tắt hiệu ứng chuột chờ
+                System.Windows.Input.Mouse.OverrideCursor = null;
+
+                // 5. Kiểm tra kết quả trả về từ API
+                if (ret == 0 && numberStories > 0)
+                {
+                    string logData = $"Đã lấy dữ liệu mặt bằng thành công!\nTổng số tầng: {numberStories}\n\nDanh sách các tầng :\n";
+                    for (int i = 0; i < numberStories; i++)
+                    {
+                        logData += $"- Tầng số: {storyNames[i]} | Cao độ: {storyElevations[i]} m | Chiều cao: {storyHeights[i]} m\n";
+                    }
+
+                    // Hiển thị hộp thoại kết quả thành công viên mãn
+                    MessageBox.Show(logData, "Kết quả API ETABS 2D", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                    // TODO: Dữ liệu mảng `storyNames` đã nằm ở đây, ông có thể đổ nó vào ComboBox mặt bằng để xử lý tiếp theo ý muốn.
+                }
+                else
+                {
+                    MessageBox.Show("Không lấy được dữ liệu tầng. Mô hình file ETABS của đã định nghĩa hệ tầng chưa?", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Windows.Input.Mouse.OverrideCursor = null;
+                MessageBox.Show("Có lỗi xảy ra trong quá trình lấy dữ liệu: " + ex.Message, "Lỗi thực thi API", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        // Gán hàm xử lý cho sự kiện click btn2D
+        private void btn2D_Click(object sender, RoutedEventArgs e)
+        {
+            XuLyLayHeTang2D();
+        }
+
+        private void btnMatBang_Click(object sender, RoutedEventArgs e)
+        {
+            XuLyLayHeTang2D();
         }
 
         private void btnOpen_Click(object sender, RoutedEventArgs e)
@@ -34,29 +135,18 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
                 string selectedFilePath = openFileDialog.FileName;
                 if (System.IO.Path.GetExtension(selectedFilePath).ToLower() == ".edb")
                 {
-                    // 1. Lấy tên file từ đường dẫn dài
                     string fileName = System.IO.Path.GetFileName(selectedFilePath);
-
-                    // Bật hiệu ứng chờ (xoay xoay) để người dùng không bấm lung tung
                     System.Windows.Input.Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
 
-                    // Khởi tạo service (nếu biến _etabsService của bạn được đặt tên khác thì sửa lại tên cho đúng nhé)
                     EtabsService etabsService = new EtabsService(null);
-
-                    // Gọi lệnh mở file
                     etabsService.StartAndOpenFile(selectedFilePath);
 
-                    // Tắt hiệu ứng chờ
                     System.Windows.Input.Mouse.OverrideCursor = null;
 
-                    // 2. Gọi MainWindow để cập nhật giao diện sau khi mở file thành công
                     var mainWindow = System.Windows.Application.Current.MainWindow as MainWindow;
-                    if (mainWindow != null)
+                    if (mainWindow != null && mainWindow.txtEtabsFileName != null)
                     {
-                        // Hiển thị tên file
                         mainWindow.txtEtabsFileName.Text = "- File: " + fileName;
-
-                       
                     }
                 }
                 else
@@ -65,6 +155,7 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
                 }
             }
         }
+
         private void btnSave_Click(object sender, RoutedEventArgs e)
         {
             var mainWindow = Application.Current.MainWindow as MainWindow;
@@ -72,9 +163,8 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
 
             try
             {
-                // 1. Lấy dữ liệu hiện tại từ 2 bảng
-                var listBen = mainWindow.dataGridResult0.ItemsSource as System.Collections.Generic.List<LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model.KetQua>;
-                var listChuyenVi = mainWindow.dataGridResult.ItemsSource as System.Collections.Generic.List<LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model.KetQua>;
+                var listBen = mainWindow.dataGridResult0?.ItemsSource as System.Collections.Generic.List<LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model.KetQua>;
+                var listChuyenVi = mainWindow.dataGridResult?.ItemsSource as System.Collections.Generic.List<LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model.KetQua>;
 
                 if (listBen == null && listChuyenVi == null)
                 {
@@ -82,10 +172,8 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
                     return;
                 }
 
-                // Bật hiệu ứng chờ
                 System.Windows.Input.Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
 
-                // 2. Lưu dữ liệu bảng Bền ra file XML
                 if (listBen != null)
                 {
                     var serializer = new System.Xml.Serialization.XmlSerializer(typeof(System.Collections.Generic.List<LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model.KetQua>));
@@ -95,7 +183,6 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
                     }
                 }
 
-                // 3. Lưu dữ liệu bảng Chuyển vị ra file XML
                 if (listChuyenVi != null)
                 {
                     var serializer = new System.Xml.Serialization.XmlSerializer(typeof(System.Collections.Generic.List<LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model.KetQua>));
@@ -117,23 +204,15 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
 
         private void btnEtabs_Click(object sender, RoutedEventArgs e)
         {
-            // Hiển thị loading (nếu có hiệu ứng)
-            pbLoading.Visibility = Visibility.Visible;
-            txtLoadingStatus.Visibility = Visibility.Visible;
-
             try
             {
-                // 🔹 Sử dụng chính Helper của thư viện ETABS để bốc đối tượng đang chạy
                 cHelper myHelper = new Helper();
-
-                // Hàm GetObject bản chất chính là đi tìm trong ROT tương tự hàm custom
                 cOAPI etabsObject = myHelper.GetObject("CSI.ETABS.API.ETABSObject");
 
                 if (etabsObject != null)
                 {
                     cSapModel mySapModel = etabsObject.SapModel;
 
-                    // Truyền mô hình về MainWindow trên cùng một luồng STA an toàn tuyệt đối
                     var mainWindow = Window.GetWindow(this) as MainWindow;
                     if (mainWindow != null)
                     {
@@ -156,13 +235,8 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
                 if (mainWindow != null)
                     mainWindow.UpdateConnectionStatus(false);
             }
-            finally
-            {
-                // Ẩn hiệu ứng loading
-                pbLoading.Visibility = Visibility.Collapsed;
-                txtLoadingStatus.Visibility = Visibility.Collapsed;
-            }
         }
+
         private static object GetActiveObjectCustom(string progId)
         {
             Guid clsid;
@@ -196,7 +270,6 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
             return null;
         }
 
-        // Import các hàm API của Windows từ dll hệ thống
         [DllImport("ole32.dll", PreserveSig = false)]
         private static extern void CLSIDFromProgID([MarshalAs(UnmanagedType.LPWStr)] string progId, out Guid clsid);
 
@@ -206,31 +279,26 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
         [DllImport("ole32.dll")]
         private static extern int CreateBindCtx(int reserved, out IBindCtx ppbc);
 
-        // Các nút bấm khác giữ nguyên...
         private void btnVatLieu_Click(object sender, RoutedEventArgs e) { }
-        private void btnThongSo_Click(object sender, RoutedEventArgs e) {
-            // 1. Khởi tạo giao diện bảng thông số
-            
-            var thongSoControl = new ThôngsoWindow();
 
-            // 2. Tạo một Window trống để làm "vỏ bọc" chứa UserControl
+        private void btnThongSo_Click(object sender, RoutedEventArgs e)
+        {
+            var thongSoControl = new ThôngsoWindow();
             Window hostWindow = new Window
             {
                 Title = "Cài đặt thông số",
-                Content = thongSoControl, // Gắn giao diện của bạn vào giữa Window
-                SizeToContent = SizeToContent.WidthAndHeight, // Cửa sổ tự động co giãn vừa khít với kích thước UserControl
-                WindowStartupLocation = WindowStartupLocation.CenterScreen, // Cho pop-up hiện ngay giữa màn hình
-                ResizeMode = ResizeMode.NoResize // Khóa kích thước, không cho người dùng kéo giãn làm méo form
+                Content = thongSoControl,
+                SizeToContent = SizeToContent.WidthAndHeight,
+                WindowStartupLocation = WindowStartupLocation.CenterScreen,
+                ResizeMode = ResizeMode.NoResize
             };
-
-            // 3. Hiển thị cửa sổ (Dùng ShowDialog để bắt buộc người dùng phải đóng bảng này mới thao tác tiếp được phần mềm)
             hostWindow.ShowDialog();
         }
-        private void btnMatBang_Click(object sender, RoutedEventArgs e) { }
+
         private void btn3D_Click(object sender, RoutedEventArgs e) { }
+
         private void btnRefresh_Click(object sender, RoutedEventArgs e)
         {
-            // 1. Hỏi xác nhận trước khi xóa (để tránh người dùng bấm nhầm)
             MessageBoxResult result = MessageBox.Show("Bạn có chắc chắn muốn xóa toàn bộ dữ liệu và làm mới không?",
                                                       "Xác nhận làm mới",
                                                       MessageBoxButton.YesNo,
@@ -243,35 +311,14 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
                 {
                     try
                     {
-                        // 2. Ngắt kết nối ETABS và đưa giao diện về màu đỏ (Disconnected)
                         mainWindow.SetSapModel(null);
                         mainWindow.UpdateConnectionStatus(false);
-                        if (mainWindow.txtEtabsFileName != null)
-                        {
-                            mainWindow.txtEtabsFileName.Text = "";
-                        }
+                        if (mainWindow.txtEtabsFileName != null) mainWindow.txtEtabsFileName.Text = "";
 
-                        // 3. Xóa trắng dữ liệu 2 bảng Kiểm tra
                         if (mainWindow.dataGridResult0 != null) mainWindow.dataGridResult0.ItemsSource = null;
                         if (mainWindow.dataGridResult != null) mainWindow.dataGridResult.ItemsSource = null;
 
-                        // 4. Xóa trắng các ô thông số Section Dimensions
-                        if (mainWindow.txtTotalDepth != null) mainWindow.txtTotalDepth.Text = "";
-                        if (mainWindow.txtTopFlangeWidth != null) mainWindow.txtTopFlangeWidth.Text = "";
-                        if (mainWindow.txtTopFlangeThickness != null) mainWindow.txtTopFlangeThickness.Text = "";
-                        if (mainWindow.txtWebThickness != null) mainWindow.txtWebThickness.Text = "";
-                        if (mainWindow.txtBottomFlangeWidth != null) mainWindow.txtBottomFlangeWidth.Text = "";
-                        if (mainWindow.txtBottomFlangeThickness != null) mainWindow.txtBottomFlangeThickness.Text = "";
-                        if (mainWindow.txtFilletRadius != null) mainWindow.txtFilletRadius.Text = "";
-
-                        // 5. Xóa hình vẽ mặt cắt trên bảng vẽ Canvas
-                        if (mainWindow.cvsCrossSection != null)
-                        {
-                            mainWindow.cvsCrossSection.Children.Clear();
-                        }
-
-                        // Thông báo thành công
-                        MessageBox.Show("Đã làm mới toàn bộ !", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                        MessageBox.Show("Đã làm mới toàn bộ!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
                     }
                     catch (Exception ex)
                     {
@@ -286,14 +333,12 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
             if (dataGrid == null) return;
             var worksheet = workbook.Worksheets.Add(sheetName);
 
-            // 1. In tiêu đề cột
             for (int i = 0; i < dataGrid.Columns.Count; i++)
             {
                 worksheet.Cell(1, i + 1).Value = dataGrid.Columns[i].Header?.ToString();
                 worksheet.Cell(1, i + 1).Style.Font.Bold = true;
             }
 
-            // 2. In dữ liệu từng dòng
             var items = dataGrid.ItemsSource as System.Collections.IList;
             if (items != null)
             {
@@ -312,7 +357,6 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
                                 var value = propInfo.GetValue(item, null);
                                 if (value != null)
                                 {
-                                    // 1. Bản chất dữ liệu trong Model đã là dạng số, gán trực tiếp
                                     if (value is double || value is float || value is decimal || value is int || value is long)
                                     {
                                         worksheet.Cell(row + 2, col + 1).Value = Convert.ToDouble(value);
@@ -320,18 +364,14 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
                                     else
                                     {
                                         string strValue = value.ToString();
-
-                                        // 2. Nếu là chuỗi, đồng nhất mọi dấu phẩy (,) thành dấu chấm (.) để tránh lỗi Region
                                         string safeNumberString = strValue.Replace(",", ".");
 
-                                        // Thử ép kiểu sang số thực
                                         if (double.TryParse(safeNumberString, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out double numValue))
                                         {
                                             worksheet.Cell(row + 2, col + 1).Value = numValue;
                                         }
                                         else
                                         {
-                                            // 3. Nếu không phải số (ví dụ: Tên cột C116), ép cứng định dạng Text
                                             worksheet.Cell(row + 2, col + 1).DataType = XLDataType.Text;
                                             worksheet.Cell(row + 2, col + 1).Value = strValue;
                                         }
@@ -345,7 +385,6 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
             worksheet.Columns().AdjustToContents();
         }
 
-        
         private PdfPTable CreatePdfTableFromDataGrid(DataGrid dataGrid, Font font)
         {
             if (dataGrid == null || dataGrid.Columns.Count == 0) return null;
@@ -355,7 +394,6 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
             table.SpacingBefore = 10f;
             table.SpacingAfter = 10f;
 
-            // 1. In tiêu đề cột
             foreach (var column in dataGrid.Columns)
             {
                 PdfPCell cell = new PdfPCell(new Phrase(column.Header?.ToString(), font));
@@ -363,7 +401,6 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
                 table.AddCell(cell);
             }
 
-            // 2. In dữ liệu từng dòng
             var items = dataGrid.ItemsSource as IList;
             if (items != null)
             {
@@ -387,9 +424,9 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
             }
             return table;
         }
+
         private void btnExcel_Click(object sender, RoutedEventArgs e)
         {
-            // Lấy cửa sổ chính chứa 2 bảng
             var mainWindow = Application.Current.MainWindow as MainWindow;
             if (mainWindow == null) return;
 
@@ -406,10 +443,8 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
                 {
                     using (var workbook = new XLWorkbook())
                     {
-                        // Thay dgKiemTraBen / dgKiemTraChuyenVi bằng đúng x:Name bạn đặt ở Bước 1
                         ExportDataGridToExcelSheet(mainWindow.dataGridResult0, workbook, "Kiểm tra bền");
                         ExportDataGridToExcelSheet(mainWindow.dataGridResult, workbook, "Kiểm tra chuyển vị");
-
                         workbook.SaveAs(sfd.FileName);
                     }
                     MessageBox.Show("Xuất Excel thành công!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -420,6 +455,7 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
                 }
             }
         }
+
         private void btnPDF_Click(object sender, RoutedEventArgs e)
         {
             var mainWindow = Application.Current.MainWindow as MainWindow;
@@ -438,22 +474,19 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
                 {
                     using (FileStream fs = new FileStream(sfd.FileName, FileMode.Create))
                     {
-                        Document doc = new Document(PageSize.A4.Rotate()); // Khổ ngang cho dễ nhìn bảng nhiều cột
+                        Document doc = new Document(PageSize.A4.Rotate());
                         PdfWriter.GetInstance(doc, fs);
                         doc.Open();
 
-                        // Tạo font chữ hỗ trợ tiếng Việt (Cần trỏ tới file font Arial trên Windows)
                         string arialPath = Environment.GetFolderPath(Environment.SpecialFolder.Fonts) + @"\arial.ttf";
                         BaseFont bf = BaseFont.CreateFont(arialPath, BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
                         Font fontTitle = new Font(bf, 14, Font.BOLD);
                         Font fontTable = new Font(bf, 10, Font.NORMAL);
 
-                        // --- BẢNG KIỂM TRA BỀN ---
                         doc.Add(new Paragraph("KẾT QUẢ KIỂM TRA BỀN", fontTitle));
                         var tableBen = CreatePdfTableFromDataGrid(mainWindow.dataGridResult0, fontTable);
                         if (tableBen != null) doc.Add(tableBen);
 
-                        // --- BẢNG KIỂM TRA CHUYỂN VỊ ---
                         doc.Add(new Paragraph("KẾT QUẢ KIỂM TRA CHUYỂN VỊ", fontTitle));
                         var tableChuyenVi = CreatePdfTableFromDataGrid(mainWindow.dataGridResult, fontTable);
                         if (tableChuyenVi != null) doc.Add(tableChuyenVi);
