@@ -16,92 +16,152 @@
 
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="1.2*" />
-            <ColumnDefinition Width="1.5*" />
-            <ColumnDefinition Width="1.2*" />
-        </Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.2*" />
+                <ColumnDefinition Width="1.5*" />
+                <ColumnDefinition Width="1.5*" />
+            </Grid.ColumnDefinitions>
 
-        <Grid Grid.Column="0" Margin="5">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
+            <Grid Grid.Column="0" Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
 
-            <GroupBox Header="ETABS Connection" Height="80">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0">
-                    <Ellipse x:Name="StatusCircle" Width="15" Height="15" Fill="Red" Margin="0,0,10,0"/>
+                <GroupBox Header="ETABS Connection" Height="80">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0">
+                        <Ellipse x:Name="StatusCircle" Width="15" Height="15" Fill="Red" Margin="0,0,10,0"/>
+                        <TextBlock x:Name="StatusText" Text="Disconnected" VerticalAlignment="Center" FontWeight="Bold"/>
+                        <TextBlock x:Name="txtEtabsFileName" Text="" Margin="15,0,0,0" Foreground="Gray" FontStyle="Italic" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Header="Column Selection" Grid.Row="1" Margin="0,10,0,0">
+                    <Canvas x:Name="cvsCrossSection" Background="White" Margin="5" SizeChanged="cvsCrossSection_SizeChanged"/>
+                </GroupBox>
+                <GroupBox Header="Section Dimensions" Grid.Row="2" Margin="0,5,0,0">
+                    <Grid DataContext="{Binding SelectedItem, ElementName=lstColumns}" Margin="5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
 
-                    <TextBlock x:Name="StatusText" Text="Disconnected" VerticalAlignment="Center" FontWeight="Bold"/>
-                </StackPanel>
-            </GroupBox>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
 
 
-        </Grid>
+                        <TextBlock Text="Total Depth" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                        <TextBox x:Name="txtTotalDepth" Grid.Row="0" Grid.Column="1" Margin="5" IsReadOnly="True" HorizontalContentAlignment="Right"/>
+                        <TextBlock Text="mm" Grid.Row="0" Grid.Column="2" VerticalAlignment="Center" Margin="5"/>
 
-        <Grid Grid.Column="1" Margin="5">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
 
-            <GroupBox Header="Column Selection" Grid.Row="0" Margin="0,10,0,0">
-                <ListBox x:Name="lstColumns" ItemsSource="{Binding DanhSachCot}" DisplayMemberPath="MemberID" Margin="5" BorderThickness="0">
-                </ListBox>
-            </GroupBox>
+                        <TextBlock Text="Top Flange Width" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                        <TextBox x:Name="txtTopFlangeWidth" Grid.Row="1" Grid.Column="1" Margin="5" IsReadOnly="True" HorizontalContentAlignment="Right"/>
+                        <TextBlock Text="mm" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" Margin="5"/>
 
-                <GroupBox Header="Detailed specs" Grid.Row="1" Margin="0,5,0,0">
-                <Grid DataContext="{Binding SelectedItem, ElementName=lstColumns}" Margin="5">
+
+                        <TextBlock Text="Top Flange Thickness" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                        <TextBox x:Name="txtTopFlangeThickness" Grid.Row="2" Grid.Column="1" Margin="5" IsReadOnly="True" HorizontalContentAlignment="Right"/>
+                        <TextBlock Text="mm" Grid.Row="2" Grid.Column="2" VerticalAlignment="Center" Margin="5"/>
+
+
+                        <TextBlock Text="Web Thickness" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                        <TextBox x:Name="txtWebThickness" Grid.Row="3" Grid.Column="1" Margin="5" IsReadOnly="True" HorizontalContentAlignment="Right"/>
+                        <TextBlock Text="mm" Grid.Row="3" Grid.Column="2" VerticalAlignment="Center" Margin="5"/>
+
+
+                        <TextBlock Text="Bottom Flange Width" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                        <TextBox x:Name="txtBottomFlangeWidth" Grid.Row="4" Grid.Column="1" Margin="5" IsReadOnly="True" HorizontalContentAlignment="Right"/>
+                        <TextBlock Text="mm" Grid.Row="4" Grid.Column="2" VerticalAlignment="Center" Margin="5"/>
+
+                        <TextBlock Text="Bottom Flange Thickness" Grid.Row="5" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                        <TextBox x:Name="txtBottomFlangeThickness" Grid.Row="5" Grid.Column="1" Margin="5" IsReadOnly="True" HorizontalContentAlignment="Right"/>
+                        <TextBlock Text="mm" Grid.Row="5" Grid.Column="2" VerticalAlignment="Center" Margin="5"/>
+
+
+                        <TextBlock Text="Fillet Radius" Grid.Row="6" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                        <TextBox x:Name="txtFilletRadius" Grid.Row="6" Grid.Column="1" Margin="5" IsReadOnly="True" HorizontalContentAlignment="Right"/>
+                        <TextBlock Text="mm" Grid.Row="6" Grid.Column="2" VerticalAlignment="Center" Margin="5"/>
+                    </Grid>
+                </GroupBox>
+            </Grid>
+
+            <Grid Grid.Column="1" Grid.ColumnSpan="2" Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
 
-                        <TextBlock Text="Column name:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
-                    <TextBox Text="{Binding MemberID, Mode=OneWay}" Grid.Row="0" Grid.Column="1" Margin="5" IsReadOnly="True" Background="#F0F0F0"/>
+                    <GroupBox Header="Kiểm tra bền" Grid.Column="0" Margin="0,0,5,0">
+                       
+                        <DataGrid x:Name="dataGridResult0" 
+                      AutoGenerateColumns="False"
+                      Margin="5" Background="White"
+                      HeadersVisibility="Column"
+                    SelectionChanged="DataGrid_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Tên Cột" Binding="{Binding ColumnLabel}" Width="110" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="N (kN)" Binding="{Binding N}" Width="65" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="M (kN.m)" Binding="{Binding Mx}" Width="70" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Q (kN)" Binding="{Binding Q}" Width="65" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Ratio Nén Uốn" Binding="{Binding RatioNenUon, StringFormat={}{0:F3}}" Width="100" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Ratio Chịu Cắt" Binding="{Binding RatioCat, StringFormat={}{0:F3}}" Width="100" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Ratio Uốn Cắt" Binding="{Binding RatioUonCat, StringFormat={}{0:F3}}" Width="100" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Ratio Max" Binding="{Binding RatioMax, StringFormat={}{0:F3}}" Width="85" IsReadOnly="True">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="FontWeight" Value="Bold"/>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
 
-                        <TextBlock Text="Section:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
-                    <TextBox Text="{Binding Section, Mode=OneWay}" Grid.Row="1" Grid.Column="1" Margin="5" IsReadOnly="True" Background="#F0F0F0"/>
-                        <TextBlock Text="Material:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
-                    <TextBox Text="{Binding Material, Mode=OneWay}" Grid.Row="2" Grid.Column="1" Margin="5" IsReadOnly="True" Background="#F0F0F0"/>
+                                <DataGridTextColumn Header="Trạng thái" Binding="{Binding StatusBen}" Width="90" IsReadOnly="True"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </GroupBox>
 
-                        <TextBlock Text="Height(m):" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
-                    <TextBox Text="{Binding Length, Mode=OneWay}" Grid.Row="3" Grid.Column="1" Margin="5" IsReadOnly="True" Background="#F0F0F0"/>
-                </Grid>
-            </GroupBox>
-        </Grid>
-
-        <Grid Grid.Column="2" Margin="5">
-            <DockPanel>
-                <Button Content="Run Calculation"
-                    Click="btnRun_Click"
-                    DockPanel.Dock="Bottom"
-                    Height="35" Margin="5"
-                    Background="#007ACC"
-                    Foreground="White"
-                    FontWeight="Bold"/>
-                <GroupBox Header="Calculation Results">
-                    <DataGrid x:Name="dataGridResult" 
-                          AutoGenerateColumns="False"
-                          Margin="5" Background="White"
-                          HeadersVisibility="Column">
-                        <DataGrid.Columns>
+                    <GroupBox Header="Kiểm tra chuyển vị" Grid.Column="1" Margin="5,0,0,0">
+                        <DataGrid x:Name="dataGridResult" 
+                      AutoGenerateColumns="False"
+                      Margin="5" Background="White"
+                      HeadersVisibility="Column"
+                      SelectionChanged="DataGrid_SelectionChanged">
+                            <DataGrid.Columns>
                                 <DataGridTextColumn Header="Tên Cột" Binding="{Binding ColumnLabel}" Width="120"/>
                                 <DataGridTextColumn Header="Lực dọc N (kN)" Binding="{Binding N}" Width="100"/>
                                 <DataGridTextColumn Header="Momen Mx (kN.m)" Binding="{Binding Mx}" Width="100"/>
                                 <DataGridTextColumn Header="Momen My (kN.m)" Binding="{Binding My}" Width="100"/>
-                                <DataGridTextColumn Header="Hệ số Ratio" Binding="{Binding Ratio, StringFormat={}{0:F3}}" Width="100"/>
+                                <DataGridTextColumn Header="Hệ số Cvi" Binding="{Binding Ratio, StringFormat={}{0:F3}}" Width="100"/>
                                 <DataGridTextColumn Header="Trạng thái" Binding="{Binding Status}" Width="100"/>
                             </DataGrid.Columns>
-                    </DataGrid>
-                </GroupBox>
-            </DockPanel>
+                        </DataGrid>
+                    </GroupBox>
+                </Grid>
+
+                <Button Grid.Row="1" 
+            Content="Run Calculation"
+            Click="btnRun_Click"
+            Height="35" 
+            Width="250"
+            Margin="5,15,5,5"
+            HorizontalAlignment="Center"
+            Background="#007ACC"
+            Foreground="White"
+            FontWeight="Bold"/>
+            </Grid>
         </Grid>
-    </Grid>
     </Grid>
 </Window>

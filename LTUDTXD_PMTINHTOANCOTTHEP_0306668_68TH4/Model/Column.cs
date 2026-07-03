@@ -16,7 +16,7 @@ using System.Threading.Tasks;
             public string ColumnLabel { get; set; }  // Nhãn cột (ví dụ: C1, C2, ...)
 
         // 🔹 Vật liệu
-        public double Fy { get; set; }     // MPa
+            public double Fy { get; set; }     // MPa
             public double E { get; set; }      // MPa
             public double Yc { get; set; }     // Hệ số
 
@@ -31,6 +31,7 @@ using System.Threading.Tasks;
             public double N { get; set; }      // kN
             public double Mx { get; set; }     // kNm
             public double My { get; set; }     // kNm
+            public double Q { get; set; }      // kN
 
             // 🔹 Chiều dài tính toán
             public double Lox { get; set; }    // m

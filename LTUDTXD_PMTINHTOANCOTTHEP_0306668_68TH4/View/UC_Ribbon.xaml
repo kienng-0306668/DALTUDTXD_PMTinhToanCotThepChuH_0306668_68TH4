@@ -16,12 +16,33 @@
 
                 <RibbonGroup Header="Connect">
                     <RibbonButton Label ="Etabs API " Click="btnEtabs_Click" LargeImageSource="/Icons/Link.ico" />
+                    <StackPanel VerticalAlignment="Center" Margin="15,5,15,5">
+                        <TextBlock x:Name="txtLoadingStatus" 
+                            Text="Connecting to Etabs..." 
+                           Visibility="Collapsed" 
+                           HorizontalAlignment="Center" 
+                             FontWeight="Bold" 
+                            Foreground="#007ACC"/>
+                        <ProgressBar x:Name="pbLoading" 
+                            Width="130" 
+                             Height="12" 
+                            IsIndeterminate="True" 
+                            Visibility="Collapsed" 
+                            Margin="0,5,0,0"/>
+                    </StackPanel>
                 </RibbonGroup>
 
                 <RibbonGroup Header="Input data">
                     <RibbonButton Label="Material" Click="btnVatLieu_Click" LargeImageSource="/Icons/Steel I Beam.ico"/>
                     <RibbonButton Label="Specifications" Click="btnThongSo_Click" LargeImageSource="/Icons/List.ico" />
                 </RibbonGroup>
+                
+                <RibbonGroup >
+                    <RibbonButton Label="Refresh" Click="btnRefresh_Click" LargeImageSource="/Icons/Refresh.ico"/>
+                   
+                </RibbonGroup>
+
+
             </RibbonTab>
 
             <RibbonTab Header="Display">
@@ -31,29 +52,25 @@
                 </RibbonGroup>
 
             </RibbonTab>
-
+           
             <RibbonTab Header="Export">
                 <RibbonGroup Header="Software">
-                    <RibbonButton Label="Excel" LargeImageSource="/Icons/Microsoft Excel.ico"/>
-                    <RibbonButton Label="PDF" LargeImageSource="/Icons/PDF.ico"/>
+                    <RibbonButton Label="Excel"  Click="btnExcel_Click" LargeImageSource="/Icons/Microsoft Excel.ico"/>
+                    <RibbonButton Label="PDF" Click="btnPDF_Click" LargeImageSource="/Icons/PDF.ico"/>
                 </RibbonGroup>
             </RibbonTab>
+            
+            <RibbonTab Header="Support">
+                <RibbonGroup Header="Contact">
+                    <RibbonButton Label="Phone"   LargeImageSource="/Icons/Hot Line.ico"/>
+                </RibbonGroup>
+            </RibbonTab>
+
+
         </Ribbon>
             
 
-            <StatusBar VerticalAlignment="Bottom" Background="Transparent">
-                <ProgressBar x:Name="pbLoading" 
-                   Width="150" Height="15" 
-                   IsIndeterminate="True" 
-                   Visibility="Collapsed" 
-                   Margin="5"/>
-
-                <TextBlock x:Name="txtLoadingStatus" 
-                    Text="Connecting to Etabs......" 
-                    Visibility="Collapsed" 
-                    VerticalAlignment="Center"
-                    Margin="5,0,0,0"/> 
-            </StatusBar>
+           
         
     </Grid>
 </UserControl>
