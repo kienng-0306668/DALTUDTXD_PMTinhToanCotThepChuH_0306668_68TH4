@@ -93,7 +93,7 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
                     string logData = $"Đã lấy dữ liệu mặt bằng thành công!\nTổng số tầng: {numberStories}\n\nDanh sách các tầng :\n";
                     for (int i = 0; i < numberStories; i++)
                     {
-                        logData += $"- Tầng số: {storyNames[i]} | Cao độ: {storyElevations[i]} m | Chiều cao: {storyHeights[i]} m\n";
+                        logData += $"- Tầng số: {storyNames[i]} | Cao độ: {storyElevations[i]} mm | Chiều cao: {storyHeights[i]} mm\n";
                     }
 
                     // Hiển thị hộp thoại kết quả thành công viên mãn
