@@ -171,7 +171,7 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.Model
                                 col.N = Math.Abs(p[i]);
                                 col.Mx = m3[i];
                                 col.My = m2[i];
-                                col.Q = Math.Abs(v2[i]); // 🔥 ĐÃ THÊM: Bốc lực cắt V2 từ ETABS gán vào col.Q
+                                col.Q = Math.Abs(v2[i]); // 🔥 ĐÃ THÊM: Lấy lực cắt V2 từ ETABS gán vào col.Q
                                 break;
                             }
                         }

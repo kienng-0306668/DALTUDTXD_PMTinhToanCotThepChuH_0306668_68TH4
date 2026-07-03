@@ -126,7 +126,7 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
                 // 🔹 Sử dụng chính Helper của thư viện ETABS để bốc đối tượng đang chạy
                 cHelper myHelper = new Helper();
 
-                // Hàm GetObject này bản chất chính là đi tìm trong ROT tương tự hàm custom của bạn
+                // Hàm GetObject bản chất chính là đi tìm trong ROT tương tự hàm custom
                 cOAPI etabsObject = myHelper.GetObject("CSI.ETABS.API.ETABSObject");
 
                 if (etabsObject != null)
@@ -206,10 +206,10 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
         [DllImport("ole32.dll")]
         private static extern int CreateBindCtx(int reserved, out IBindCtx ppbc);
 
-        // Các nút bấm khác của bạn giữ nguyên...
+        // Các nút bấm khác giữ nguyên...
         private void btnVatLieu_Click(object sender, RoutedEventArgs e) { }
         private void btnThongSo_Click(object sender, RoutedEventArgs e) {
-            // 1. Khởi tạo giao diện bảng thông số của bạn 
+            // 1. Khởi tạo giao diện bảng thông số
             
             var thongSoControl = new ThôngsoWindow();
 
@@ -312,7 +312,7 @@ namespace LTUDTXD_PMTINHTOANCOTTHEP_0306668_68TH4.View
                                 var value = propInfo.GetValue(item, null);
                                 if (value != null)
                                 {
-                                    // 1. Nếu bản chất dữ liệu trong Model đã là dạng số, gán trực tiếp luôn
+                                    // 1. Bản chất dữ liệu trong Model đã là dạng số, gán trực tiếp
                                     if (value is double || value is float || value is decimal || value is int || value is long)
                                     {
                                         worksheet.Cell(row + 2, col + 1).Value = Convert.ToDouble(value);
